@@ -1,214 +1,273 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Add Employee</title>
-
+    <title>Employee Management System - Add Employee</title>
+    <link href="/css/add-employee.css" type="text/css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-
-<body class="bg-light">
-
-    <!-- Navbar -->
-    <nav class="navbar navbar-dark bg-dark">
-
-        <div class="container-fluid">
-
-            <span class="navbar-brand">
-                Employee Management System
+<body>
+<aside class="sidebar">
+    <div class="sidebar-logo">
+        <div class="logo-icon">
+            <i class="fa-solid fa-users"></i>
+        </div>
+        <div class="logo-text">
+            Employee MS
+            <span>
+                Management System
             </span>
-
-            <button class="btn btn-danger" onclick="logout()">
+        </div>
+    </div>
+    
+    <div class="menu-title">
+        Main Menu
+    </div>
+    
+    <ul class="sidebar-menu">
+        <li>
+            <a href="dashboard.html">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>
+                    Dashboard
+                </span>
+            </a>
+        </li>
+        <li>
+            <a href="employee.html" class="active">
+                <i class="fa-solid fa-users"></i>
+                <span>
+                    Employees
+                </span>
+            </a>
+        </li>
+    </ul>
+    
+    <div class="sidebar-bottom">
+        <button class="logout-sidebar" onclick="logout()">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>
                 Logout
-            </button>
+            </span>
+        </button>
+    </div>
+</aside>
 
+<main class="main-content">
+    <header class="top-navbar">
+        <div class="breadcrumb-text">
+            <strong>
+                Employees
+            </strong>
+            &nbsp; / &nbsp;
+            Add Employee
+        </div>
+        <div class="user-section">
+            <div class="notification">
+                <i class="fa-regular fa-bell"></i>
+            </div>
+            <div class="user-avatar">
+                A
+            </div>
+        </div>
+    </header>
+    
+    <div class="page-container">
+        <div class="page-header">
+            <div>
+                <h1>
+                    Add Employee
+                </h1>
+                <p>
+                    Create a new employee record in the system.
+                </p>
+            </div>
+            <a href="employee.html" class="back-button">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Employees
+            </a>
         </div>
 
-    </nav>
-
-
-    <div class="container mt-5">
-
-        <div class="row justify-content-center">
-
-            <div class="col-md-8">
-
-                <div class="card shadow">
-
-                    <div class="card-header bg-primary text-white text-center">
-
-                        <h3>Add Employee</h3>
-
+        <div class="form-card">
+            <div class="form-card-header">
+                <div class="form-header-icon">
+                    <i class="fa-solid fa-user-plus"></i>
+                </div>
+                <div>
+                    <h3>
+                        Employee Information
+                    </h3>
+                    <p>
+                        Enter the employee's details below.
+                    </p>
+                </div>
+            </div>
+            
+            <form id="employeeForm" enctype="multipart/form-data">
+                <div class="form-body">
+                    <div class="section-title">
+                        <i class="fa-solid fa-user"></i>
+                        <h4>
+                            Personal Information
+                        </h4>
                     </div>
-
-                    <div class="card-body">
-
-                        <form id="employeeForm" enctype="multipart/form-data">
-
-                            <div class="mb-3">
-
-                                <label class="form-label">
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label" for="firstName">
                                     First Name
+                                    <span class="required-star">
+                                        *
+                                    </span>
                                 </label>
-
-                                <input
-                                    type="text"
-                                    id="firstName"
-                                    class="form-control"
-                                    required>
-
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-user"></i>
+                                    <input type="text" id="firstName"  class="form-control" placeholder="Enter first name" required>
+                                </div>
                             </div>
+                        </div>
 
-
-                            <div class="mb-3">
-
-                                <label class="form-label">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label" for="lastName">
                                     Last Name
+                                    <span class="required-star">
+                                        *
+                                    </span>
                                 </label>
-
-                                <input
-                                    type="text"
-                                    id="lastName"
-                                    class="form-control"
-                                    required>
-
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-user"></i>
+                                    <input type="text" id="lastName" class="form-control" placeholder="Enter last name" required>
+                                </div>
                             </div>
+                        </div>
 
-
-                            <div class="mb-3">
-
-                                <label class="form-label">
-                                    Email
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label" for="email">
+                                    Email Address
+                                    <span class="required-star">
+                                        *
+                                    </span>
                                 </label>
-
-                                <input
-                                    type="email"
-                                    id="email"
-                                    class="form-control"
-                                    required>
-
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-envelope"></i>
+                                    <input type="email" id="email" class="form-control" placeholder="employee@example.com" required>
+                                </div>
                             </div>
+                        </div>
 
-
-                            <div class="mb-3">
-
-                                <label class="form-label">
-                                    Phone
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label" for="phone">
+                                    Phone Number
+                                    <span class="required-star">
+                                        *
+                                    </span>
                                 </label>
-
-                                <input
-                                    type="text"
-                                    id="phone"
-                                    class="form-control"
-                                    required>
-
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-phone"></i>
+                                    <input type="text" id="phone" class="form-control" placeholder="Enter phone number" required>
+                                </div>
                             </div>
-
-
-                            <div class="mb-3">
-
-                                <label class="form-label">
-                                    Department
-                                </label>
-
-                                <input
-                                    type="text"
-                                    id="department"
-                                    class="form-control"
-                                    required>
-
-                            </div>
-
-
-                            <div class="mb-3">
-
-                                <label class="form-label">
-                                    Designation
-                                </label>
-
-                                <input
-                                    type="text"
-                                    id="designation"
-                                    class="form-control"
-                                    required>
-
-                            </div>
-
-
-                            <div class="mb-3">
-
-                                <label class="form-label">
-                                    Salary
-                                </label>
-
-                                <input
-                                    type="number"
-                                    id="salary"
-                                    class="form-control"
-                                    required>
-
-                            </div>
-
-
-                            <div class="mb-3">
-
-                                <label class="form-label">
-                                    Photo
-                                </label>
-
-                                <input
-                                    type="file"
-                                    id="photo"
-                                    class="form-control"
-                                    accept="image/*"
-                                    required>
-
-                            </div>
-
-
-                            <div class="text-center">
-
-                                <button
-                                    type="submit"
-                                    class="btn btn-success">
-
-                                    Save Employee
-
-                                </button>
-
-
-                                <a
-                                    href="employee.html"
-                                    class="btn btn-secondary">
-
-                                    Back
-
-                                </a>
-
-                            </div>
-
-                        </form>
-
+                        </div>
                     </div>
 
+                    <div class="section-title mt-3">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <h4>
+                            Job Information
+                        </h4>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label class="form-label" for="department">
+                                    Department
+                                    <span class="required-star">
+                                        *
+                                    </span>
+                                </label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-building"></i>
+                                    <input type="text" id="department" class="form-control" placeholder="e.g. IT" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label class="form-label" for="designation">
+                                    Designation
+                                    <span class="required-star">
+                                        *
+                                    </span>
+                                </label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-code"></i>
+                                    <input type="text" id="designation" class="form-control" placeholder="e.g. Java Developer" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label class="form-label" for="salary">
+                                    Salary
+                                    <span class="required-star">
+                                        *
+                                    </span>
+                                </label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-indian-rupee-sign"></i>
+                                    <input type="number" id="salary" class="form-control" placeholder="Enter salary" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-title mt-3">
+                        <i class="fa-solid fa-camera"></i>
+                        <h4>
+                            Profile Photo
+                        </h4>
+                    </div>
+                    <div class="photo-upload">
+                        <div class="photo-icon">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                        </div>
+                        <div class="photo-text">
+                            <strong>
+                                Upload Employee Photo
+                            </strong>
+                            <span>
+                                Select an image from your computer
+                            </span>
+                        </div>
+                        <input type="file" id="photo" class="form-control" accept="image/*" required>
+                    </div>
                 </div>
 
-            </div>
-
+                <div class="form-footer">
+                    <a href="employee.html" class="cancel-button">
+                        Cancel
+                    </a>
+                    <button type="submit" class="save-button">
+                        <i class="fa-solid fa-user-plus me-2"></i>
+                        Save Employee
+                    </button>
+                </div>
+            </form>
         </div>
-
     </div>
+</main>
 
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-
-    <script src="js/add-employee.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/add-employee.js"></script>
 
 </body>
-
 </html>

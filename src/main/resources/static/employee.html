@@ -1,130 +1,194 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Employees</title>
-
+    <title>Employee Management System - Employees</title>
+    <link href="/css/employee.css" type="text/css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-
 <body>
-
-<nav class="navbar navbar-dark bg-dark">
-
-    <div class="container-fluid">
-
-        <span class="navbar-brand">
-            Employee Management System
-        </span>
-
-        <button class="btn btn-danger" onclick="logout()">
-            Logout
+<aside class="sidebar">
+    <div class="sidebar-logo">
+        <div class="logo-icon">
+            <i class="fa-solid fa-users"></i>
+        </div>
+        <div class="logo-text">
+            Employee MS
+            <span>
+                Management System
+            </span>
+        </div>
+    </div>
+    
+    <div class="menu-title">
+        Main Menu
+    </div>
+    
+    <ul class="sidebar-menu">
+        <li>
+            <a href="dashboard.html">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>
+                    Dashboard
+                </span>
+            </a>
+        </li>
+        <li>
+         <a href="employee.html" class="active">
+                <i class="fa-solid fa-users"></i>
+                <span>
+                    Employees
+                </span>
+            </a>
+        </li>
+    </ul>
+    
+    <div class="sidebar-bottom">
+        <button class="logout-sidebar" onclick="logout()">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>
+                Logout
+            </span>
         </button>
-
     </div>
+</aside>
 
-</nav>
-
-<div class="container mt-4">
-
-    <div class="d-flex justify-content-between align-items-center mb-3">
-
-        <h2>Employees</h2>
-
-        <a href="add-employee.html" class="btn btn-success">
-            Add Employee
-        </a>
-
-    </div>
-
-    <div class="row mb-3">
-
-        <div class="col-md-10">
-
-            <input
-                type="text"
-                id="searchInput"
-                class="form-control"
-                placeholder="Search Employee By First Name">
-
+<main class="main-content">
+    <header class="top-navbar">
+        <div class="breadcrumb-text">
+            <strong>
+                Employees
+            </strong>
+            &nbsp; / &nbsp;
+            Employee Management
+        </div>
+        <div class="user-section">
+            <div class="notification">
+                <i class="fa-regular fa-bell"></i>
+            </div>
+            <div class="user-avatar">
+                A
+            </div>
+        </div>
+    </header>
+    
+    <div class="page-container">
+        <div class="page-header">
+            <div>
+                <h1>
+                    Employees
+                </h1>
+                <p>
+                    Manage and organize your employee records.
+                </p>
+            </div>
+            <a  href="add-employee.html" class="add-button">
+                <i class="fa-solid fa-user-plus"></i>
+                Add Employee
+            </a>
+        </div>
+        
+        <div class="summary-card">
+            <div class="summary-icon">
+                <i class="fa-solid fa-users"></i>
+            </div>
+            <div>
+                <h6>
+                    Employee Management
+                </h6>
+                <strong>
+                    All Employee Records
+                </strong>
+            </div>
         </div>
 
-        <div class="col-md-2">
-
-            <button
-                class="btn btn-primary w-100"
-                onclick="searchEmployee()">
-
-                Search
-
-            </button>
-
+        <div class="search-panel">
+            <label class="search-label">
+                Search Employee
+            </label>
+            <div class="search-wrapper">
+                <div class="search-input-wrapper">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" class="form-control" placeholder="Search employee by first name">
+                </div>
+                <button id="searchButton" class="search-button" onclick="searchEmployee()">
+                    <i class="fa-solid fa-magnifying-glass me-1"></i>
+                    Search
+                </button>
+            </div>
         </div>
+     
+        <div class="table-card">
+            <div class="table-header">
+                <h3>
+                    Employee Records
+                </h3>
+                <span>
+                    Manage employee information
+                </span>
+            </div>
+            <div class="table-responsive">
+                <table class="employee-table table">
+                    <thead>
+                        <tr>
+                            <th>
+                                ID
+                            </th>
+                            <th>
+                                Photo
+                            </th>
+                            <th>
+                                First Name
+                            </th>
+                            <th>
+                                Last Name
+                            </th>
+                            <th>
+                                Email
+                            </th>
+                            <th>
+                                Department
+                            </th>
+                            <th>
+                                Designation
+                            </th>
+                            <th>
+                                Salary
+                            </th>
+                            <th>
+                                Phone
+                            </th>
+                            <th>
+                                Action
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody id="employeeTableBody"></tbody>
+                </table>
+            </div>
 
+            <div class="pagination-section">
+                <button id="previousBtn" class="pagination-button">
+                    <i class="fa-solid fa-chevron-left me-1"></i>
+                    Previous
+                </button>
+                <h6 id="pageInfo">
+                    Page 1
+                </h6>
+                <button id="nextBtn" class="pagination-button">
+                    Next
+                    <i class="fa-solid fa-chevron-right ms-1"></i>
+                </button>
+            </div>
+        </div>
     </div>
+</main>
 
-    <table class="table table-bordered table-hover">
-
-        <thead class="table-dark">
-
-            <tr>
-
-                <th>ID</th>
-                <th>Photo</th>
-                <th>First Name</th>
-                <th>Last Name</th>
-                <th>Email</th>
-                <th>Department</th>
-                <th>Designation</th>
-                <th>Salary</th>
-                <th>Phone</th>
-                <th>Action</th>
-
-            </tr>
-
-        </thead>
-
-        <tbody id="employeeTableBody">
-
-        </tbody>
-
-    </table>
-
-    <div class="d-flex justify-content-between align-items-center mt-4">
-
-        <button
-            id="previousBtn"
-            class="btn btn-secondary">
-
-            Previous
-
-        </button>
-
-        <h5 id="pageInfo">
-
-            Page 1
-
-        </h5>
-
-        <button
-            id="nextBtn"
-            class="btn btn-secondary">
-
-            Next
-
-        </button>
-
-    </div>
-
-</div>
-
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 <script src="js/employee.js"></script>
 
 </body>
-
 </html>

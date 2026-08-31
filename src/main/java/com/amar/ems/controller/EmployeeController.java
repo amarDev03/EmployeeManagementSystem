@@ -82,8 +82,8 @@ public class EmployeeController {
     public ResponseEntity<EmployeeDto>getEmployeeByEmail(@RequestParam ("email")String email){
     	
     		EmployeeDto employeeDto = employeeService.getEmployeeByEmail(email);
-    	
-    		return ResponseEntity.ok(employeeDto);
+    		
+    		return ResponseEntity.ok(employeeDto); 
     }
     
     @PreAuthorize("hasRole('ADMIN')")

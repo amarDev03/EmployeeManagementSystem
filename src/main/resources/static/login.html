@@ -1,55 +1,215 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Employee Management System - Login</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/login.css" type="text/css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
 </head>
+
 <body>
 
-<div class="container">
+    <div class="login-container">
 
-    <div class="row justify-content-center mt-5">
+        <div class="login-wrapper">
 
-        <div class="col-md-5">
+            <div class="login-left">
 
-            <div class="card shadow">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
 
-                <div class="card-body">
+                <h1>
+                    Employee<br>Management System
+                </h1>
 
-                    <h2 class="text-center mb-4">
-                        Employee Management System
-                    </h2>
+                <p>
+                    Manage your employees efficiently with a secure,
+                    modern and easy-to-use employee management platform.
+                </p>
+
+                <div class="feature-list">
+
+                    <div class="feature-item">
+
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-user-shield"></i>
+                        </div>
+
+                        <span>
+                            Secure authentication & authorization
+                        </span>
+
+                    </div>
+
+                    <div class="feature-item">
+
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+
+                        <span>
+                            Easy employee management
+                        </span>
+
+                    </div>
+
+                    <div class="feature-item">
+
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+
+                        <span>
+                            Organized employee information
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="login-right">
+
+                <div class="login-form-container">
+
+                    <div class="form-header">
+
+                        <h2>
+                            Welcome Back 👋
+                        </h2>
+
+                        <p>
+                            Sign in to continue to your dashboard.
+                        </p>
+
+                    </div>
+
 
                     <form id="loginForm">
 
-                        <div class="mb-3">
-                            <label class="form-label">Username</label>
-                            <input
-                                type="text"
-                                class="form-control"
-                                id="username"
-                                placeholder="Enter Username"
-                                required>
+                        <div class="form-group">
+
+                            <label for="username" class="form-label">
+                                Username
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-solid fa-user input-icon"></i>
+
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    id="username"
+                                    placeholder="Enter your username"
+                                    autocomplete="username"
+                                    required>
+
+                            </div>
+
                         </div>
 
-                        <div class="mb-3">
-                            <label class="form-label">Password</label>
-                            <input
-                                type="password"
-                                class="form-control"
-                                id="password"
-                                placeholder="Enter Password"
-                                required>
+
+                        <div class="form-group">
+
+                            <label for="password" class="form-label">
+                                Password
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-solid fa-lock input-icon"></i>
+
+                                <input
+                                    type="password"
+                                    class="form-control"
+                                    id="password"
+                                    placeholder="Enter your password"
+                                    autocomplete="current-password"
+                                    required>
+
+                                <button
+                                    type="button"
+                                    class="password-toggle"
+                                    id="togglePassword"
+                                    aria-label="Show password">
+
+                                    <i class="fa-solid fa-eye"></i>
+
+                                </button>
+
+                            </div>
+
                         </div>
 
-                        <button type="submit" class="btn btn-primary w-100">
+
+                        <!-- Forgot Password -->
+
+                        <div class="forgot-password-container">
+
+                            <a href="#" id="forgotPasswordLink">
+                                Forgot Password?
+                            </a>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="login-button">
+
+                            <i class="fa-solid fa-right-to-bracket"></i>
+
                             Login
+
                         </button>
+                        
+                        <div class="register-link">
+    					<span>Don't have an account?</span>
+    					<a href="register.html">Register User</a>
+						</div>
 
                     </form>
+
+
+                    <div class="security-info">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        <span>
+                            Your login is protected with secure authentication.
+                        </span>
+
+                    </div>
+
+
+                    <div class="login-footer">
+
+                        Employee Management System
+
+                        <br>
+
+                        © 2026 All Rights Reserved
+
+                    </div>
 
                 </div>
 
@@ -59,11 +219,12 @@
 
     </div>
 
-</div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js">
+    </script>
 
-<script src="js/login.js"></script>
+    <script src="/js/login.js"></script>
 
 </body>
+
 </html>

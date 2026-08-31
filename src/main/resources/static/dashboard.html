@@ -1,78 +1,273 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
-
+    <title>Employee Management System - Dashboard</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="css/dashboard.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+	<link href="/css/dashboard.css" type="text/css" rel="stylesheet">
 </head>
-
 <body>
-
-<nav class="navbar navbar-dark bg-dark">
-    <div class="container-fluid">
-        <span class="navbar-brand">
-            Employee Management System
-        </span>
-
-        <button class="btn btn-danger" onclick="logout()">
-            Logout
+<aside class="sidebar">
+    <div class="sidebar-logo">
+        <div class="logo-icon">
+            <i class="fa-solid fa-users"></i>
+        </div>
+        <div class="logo-text">
+            Employee MS
+            <span>
+                Management System
+            </span>
+        </div>
+    </div>
+    <div class="menu-title">
+        Main Menu
+    </div>
+    <ul class="sidebar-menu">
+        <li>
+            <a href="dashboard.html" class="active">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>
+                    Dashboard
+                </span>
+            </a>
+        </li>
+        <li>
+            <a href="employee.html">
+                <i class="fa-solid fa-users"></i>
+                <span>
+                    Employees
+                </span>
+            </a>
+        </li>
+    </ul>
+    
+    <div class="sidebar-bottom">
+        <button
+            class="logout-sidebar" onclick="logout()">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>
+                Logout
+            </span>
         </button>
     </div>
-</nav>
+</aside>
 
-<div class="container mt-5">
+<main class="main-content">
+    <header class="top-navbar">
+        <div class="page-title-small">
+            <strong>
+                Dashboard
+            </strong>
+            &nbsp; / &nbsp;
+            Overview
+        </div>
+        <div class="user-section">
+            <div class="notification">
+                <i class="fa-regular fa-bell"></i>
+            </div>
+            <div class="user-avatar">
+                A
+            </div>
+        </div>
+    </header>
+    
+    <div class="dashboard-container">
+        <div class="welcome-section">
+            <div>
+                <h1>
+                    Welcome back, Amar 👋
+                </h1>
+                <p>
+                    Here's what's happening with your employees today.
+                </p>
+            </div>
+            <a href="employee.html" class="manage-button">
+                <i class="fa-solid fa-users"></i>
+                Manage Employees
+            </a>
+        </div>
 
-    <h2 class="text-center mb-4">
-        Dashboard
-    </h2>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div>
+                            <div class="stat-label">
+                                Total Employees
+                            </div>
+                        </div>
+                        <div class="stat-icon employees-icon">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                    </div>
+                    <div id="totalEmployee" class="stat-number">
+                        0
+                    </div>
+                    <div class="stat-description">
+                        Total employees in the system
+                    </div>
+                </div>
+            </div>
+          
+            <div class="col-lg-4 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div>
+                            <div class="stat-label">
+                                Department
+                            </div>
+                        </div>
+                        <div class="stat-icon department-icon">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+                    </div>
+                    <div class="stat-text">
+                        IT
+                    </div>
+                    <div class="stat-description">
+                        Current department overview
+                    </div>
+                </div>
+            </div>
 
-    <div class="row">
-
-        <div class="col-md-4">
-            <div class="card shadow text-center">
-                <div class="card-body">
-                    <h4>Total Employees</h4>
-                    <h1 id="totalEmployee">0</h1>
+            <div class="col-lg-4 col-md-12">
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div>
+                            <div class="stat-label">
+                                Designation
+                            </div>
+                        </div>
+                        <div class="stat-icon designation-icon">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                    </div>
+                    <div class="stat-text">
+                        Java Developer
+                    </div>
+                    <div class="stat-description">
+                        Current employee designation
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="col-md-4">
-            <div class="card shadow text-center">
-                <div class="card-body">
-                    <h4>Department</h4>
-                    <h5>IT</h5>
+        <div class="dashboard-panel">
+            <div class="panel-header">
+                <h3>
+                    Quick Actions
+                </h3>
+                <span>
+                    Manage your system
+                </span>
+            </div>
+            <div class="quick-actions">
+                <a href="employee.html" class="quick-action">
+                    <div class="quick-action-icon">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div>
+                        <h6>
+                            Employee Management
+                        </h6>
+                        <p>
+                            View and manage employees
+                        </p>
+                    </div>
+                </a>
+                <a href="employee.html" class="quick-action">
+                    <div class="quick-action-icon">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </div>
+                    <div>
+                        <h6>
+                            Add Employee
+                        </h6>
+                        <p>
+                            Add a new employee record
+                        </p>
+                    </div>
+                </a>
+     			<a href="employee.html" class="quick-action">
+                    <div class="quick-action-icon">
+                        <i class="fa-solid fa-table-list"></i>
+                    </div>
+                    <div>
+                        <h6>
+                            Employee Records
+                        </h6>
+                        <p>
+                            View all employee records
+                        </p>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="dashboard-panel">
+            <div class="panel-header">
+                <h3>
+                    System Overview
+                </h3>
+                <span>
+                    Employee Management System
+                </span>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="stat-icon employees-icon">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold" style="font-size:13px;">
+                                Secure System
+                            </div>
+                            <div style="font-size:11px;color:#9ca3af;">
+                                Protected authentication
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="stat-icon department-icon">
+                            <i class="fa-solid fa-database"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold" style="font-size:13px;">
+                                Database
+                            </div>
+                            <div style="font-size:11px;color:#9ca3af;">
+                                Employee records managed
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="stat-icon designation-icon">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold" style="font-size:13px;">
+                                System Status
+                            </div>
+                            <div style="font-size:11px;color:#16a34a;">
+                                System operational
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-
-        <div class="col-md-4">
-            <div class="card shadow text-center">
-                <div class="card-body">
-                    <h4>Designation</h4>
-                    <h5>Java Developer</h5>
-                </div>
-            </div>
-        </div>
-
     </div>
+</main>
 
-    <div class="text-center mt-5">
-
-        <a href="employee.html" class="btn btn-primary">
-            Manage Employees
-        </a>
-
-    </div>
-
-</div>
-
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 <script src="js/dashboard.js"></script>
 
 </body>
-
 </html>

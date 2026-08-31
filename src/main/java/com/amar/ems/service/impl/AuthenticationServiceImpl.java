@@ -1,6 +1,5 @@
 package com.amar.ems.service.impl;
 
-
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -24,8 +23,12 @@ public class AuthenticationServiceImpl implements AuthenticationService {
     private final UserService userService;
     private final PasswordEncoder passwordEncoder;
 
-    public AuthenticationServiceImpl(AuthenticationManager authenticationManager, JwtService jwtService, UserService userService, PasswordEncoder passwordEncoder) {
-    	
+    public AuthenticationServiceImpl(
+            AuthenticationManager authenticationManager,
+            JwtService jwtService,
+            UserService userService,
+            PasswordEncoder passwordEncoder) {
+
         this.authenticationManager = authenticationManager;
         this.jwtService = jwtService;
         this.userService = userService;
@@ -35,41 +38,61 @@ public class AuthenticationServiceImpl implements AuthenticationService {
     @Override
     public AuthenticationResponse authenticate(AuthenticationRequest request) {
 
-        authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(request.getUsername(),request.getPassword()));
+        authenticationManager.authenticate(
+                new UsernamePasswordAuthenticationToken(
+                        request.getUsername(),
+                        request.getPassword()
+                )
+        );
 
         String accessToken = jwtService.generateToken(request.getUsername());
-        
+
         String refreshToken = jwtService.generateToken(request.getUsername());
 
-        return new AuthenticationResponse(accessToken,refreshToken);
+        return new AuthenticationResponse(accessToken, refreshToken);
     }
-    
+
     @Override
     public String register(RegisterRequest request) {
-    	
-    	if(userService.getUserByUsername(request.getUsername()) != null) {
-    		
-    			throw new UsernameAlreadyExistsException("Username already exists");
-    	}
-    	
-    	User user = new User();
-    	
-    	user.setName(request.getName());
-    	user.setUsername(request.getUsername());
-    	user.setPassword(passwordEncoder.encode(request.getPassword()));
-    	user.setRole("ROLE_USER");
-    	userService.saveUser(user);
-    	
-    	return "User registered suaccessfully";
+
+        // Check username already exists
+        if (userService.getUserByUsername(request.getUsername()) != null) {
+
+            throw new UsernameAlreadyExistsException(
+                    "Username already exists"
+            );
+        }
+
+        // Create new user
+        User user = new User();
+
+        user.setName(request.getName());
+        user.setUsername(request.getUsername());
+        user.setEmail(request.getEmail());
+
+        // Password will be stored in encrypted form
+        user.setPassword(
+                passwordEncoder.encode(request.getPassword())
+        );
+
+        // Every user registered from registration form
+        // will automatically get USER role
+        user.setRole("ROLE_USER");
+
+        userService.saveUser(user);
+
+        return "User registered successfully";
     }
-    
+
     @Override
     public RefreshTokenResponse refreshToken(RefreshTokenRequest request) {
-    	
-    	String username = jwtService.extractUsername(request.getRefreshToken());
-    	
-    	String accessToken = jwtService.generateRefreshToken(username);
-    	
-    	return new RefreshTokenResponse(accessToken);
+
+        String username =
+                jwtService.extractUsername(request.getRefreshToken());
+
+        String accessToken =
+                jwtService.generateRefreshToken(username);
+
+        return new RefreshTokenResponse(accessToken);
     }
 }

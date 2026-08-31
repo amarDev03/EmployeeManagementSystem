@@ -40,6 +40,8 @@ public class SecurityConfig {
         .requestMatchers(
         		"/",
         		"/login.html",
+        		"/register.html",
+        		"/forgot-password.html",
         		"/dashboard.html",
         		"/employee.html",
         		"/add-employee.html",
