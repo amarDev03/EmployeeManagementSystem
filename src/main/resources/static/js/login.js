@@ -8,7 +8,9 @@ loginForm.addEventListener("submit", async function (event) {
     const password = document.getElementById("password").value.trim();
 
     if (username === "" || password === "") {
+		
         alert("Please enter username and password");
+		
         return;
     }
 
@@ -19,10 +21,12 @@ loginForm.addEventListener("submit", async function (event) {
             method: "POST",
 
             headers: {
+				
                 "Content-Type": "application/json"
             },
 
             body: JSON.stringify({
+				
                 username: username,
                 password: password
             })
@@ -37,7 +41,6 @@ loginForm.addEventListener("submit", async function (event) {
 
             alert("Login Successful");
 
-            // Dashboard Page
             window.location.href = "dashboard.html";
 
         } else {

@@ -39,10 +39,8 @@ public class AuthenticationServiceImpl implements AuthenticationService {
     public AuthenticationResponse authenticate(AuthenticationRequest request) {
 
         authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(
-                        request.getUsername(),
-                        request.getPassword()
-                )
+        		
+                new UsernamePasswordAuthenticationToken(request.getUsername(),request.getPassword())
         );
 
         String accessToken = jwtService.generateToken(request.getUsername());
@@ -55,30 +53,18 @@ public class AuthenticationServiceImpl implements AuthenticationService {
     @Override
     public String register(RegisterRequest request) {
 
-        // Check username already exists
         if (userService.getUserByUsername(request.getUsername()) != null) {
 
-            throw new UsernameAlreadyExistsException(
-                    "Username already exists"
-            );
+            throw new UsernameAlreadyExistsException("Username already exists");
         }
 
-        // Create new user
         User user = new User();
 
         user.setName(request.getName());
         user.setUsername(request.getUsername());
         user.setEmail(request.getEmail());
-
-        // Password will be stored in encrypted form
-        user.setPassword(
-                passwordEncoder.encode(request.getPassword())
-        );
-
-        // Every user registered from registration form
-        // will automatically get USER role
+        user.setPassword(passwordEncoder.encode(request.getPassword()));
         user.setRole("ROLE_USER");
-
         userService.saveUser(user);
 
         return "User registered successfully";
@@ -87,11 +73,9 @@ public class AuthenticationServiceImpl implements AuthenticationService {
     @Override
     public RefreshTokenResponse refreshToken(RefreshTokenRequest request) {
 
-        String username =
-                jwtService.extractUsername(request.getRefreshToken());
+        String username = jwtService.extractUsername(request.getRefreshToken());
 
-        String accessToken =
-                jwtService.generateRefreshToken(username);
+        String accessToken = jwtService.generateRefreshToken(username);
 
         return new RefreshTokenResponse(accessToken);
     }

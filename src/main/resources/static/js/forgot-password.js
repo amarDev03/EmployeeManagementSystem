@@ -1,21 +1,14 @@
 const sendOtpForm = document.getElementById("sendOtpForm");
 const verifyOtpForm = document.getElementById("verifyOtpForm");
 const resetPasswordForm = document.getElementById("resetPasswordForm");
-
 const emailInput = document.getElementById("email");
 const otpInput = document.getElementById("otp");
 const newPasswordInput = document.getElementById("newPassword");
 const confirmPasswordInput = document.getElementById("confirmPassword");
-
 const verifySection = document.getElementById("verifySection");
 const resetSection = document.getElementById("resetSection");
 
 let userEmail = "";
-
-
-// =====================================
-// SEND OTP
-// =====================================
 
 sendOtpForm.addEventListener("submit", async function (event) {
 
@@ -32,9 +25,7 @@ sendOtpForm.addEventListener("submit", async function (event) {
 
     try {
 
-        const response = await fetch(
-            "/api/password/send-otp?email=" +
-            encodeURIComponent(email),
+        const response = await fetch("/api/password/send-otp?email=" + encodeURIComponent(email),
             {
                 method: "POST"
             }
@@ -66,10 +57,6 @@ sendOtpForm.addEventListener("submit", async function (event) {
 });
 
 
-// =====================================
-// VERIFY OTP
-// =====================================
-
 verifyOtpForm.addEventListener("submit", async function (event) {
 
     event.preventDefault();
@@ -85,11 +72,7 @@ verifyOtpForm.addEventListener("submit", async function (event) {
 
     try {
 
-        const response = await fetch(
-            "/api/password/verify-otp?email=" +
-            encodeURIComponent(userEmail) +
-            "&otp=" +
-            encodeURIComponent(otp),
+        const response = await fetch("/api/password/verify-otp?email=" + encodeURIComponent(userEmail) + "&otp=" +encodeURIComponent(otp),
             {
                 method: "POST"
             }
@@ -120,19 +103,13 @@ verifyOtpForm.addEventListener("submit", async function (event) {
     }
 });
 
-
-// =====================================
-// RESET PASSWORD
-// =====================================
-
 resetPasswordForm.addEventListener("submit", async function (event) {
 
     event.preventDefault();
 
     const newPassword = newPasswordInput.value.trim();
 
-    const confirmPassword =
-        confirmPasswordInput.value.trim();
+    const confirmPassword = confirmPasswordInput.value.trim();
 
     if (newPassword === "" || confirmPassword === "") {
 
@@ -150,11 +127,7 @@ resetPasswordForm.addEventListener("submit", async function (event) {
 
     try {
 
-        const response = await fetch(
-            "/api/password/reset-password?email=" +
-            encodeURIComponent(userEmail) +
-            "&newPassword=" +
-            encodeURIComponent(newPassword),
+        const response = await fetch("/api/password/reset-password?email=" + encodeURIComponent(userEmail) + "&newPassword=" + encodeURIComponent(newPassword),
             {
                 method: "POST"
             }
@@ -181,26 +154,17 @@ resetPasswordForm.addEventListener("submit", async function (event) {
     }
 });
 
-
-// =====================================
-// PASSWORD SHOW / HIDE
-// =====================================
-
-const passwordToggles =
-    document.querySelectorAll(".password-toggle");
+const passwordToggles = document.querySelectorAll(".password-toggle");
 
 passwordToggles.forEach(function (toggle) {
 
     toggle.addEventListener("click", function () {
 
-        const targetId =
-            this.getAttribute("data-target");
+        const targetId = this.getAttribute("data-target");
 
-        const passwordInput =
-            document.getElementById(targetId);
+        const passwordInput = document.getElementById(targetId);
 
-        const icon =
-            this.querySelector("i");
+        const icon = this.querySelector("i");
 
         if (passwordInput.type === "password") {
 
@@ -210,10 +174,7 @@ passwordToggles.forEach(function (toggle) {
 
             icon.classList.add("fa-eye-slash");
 
-            this.setAttribute(
-                "aria-label",
-                "Hide password"
-            );
+            this.setAttribute("aria-label","Hide password");
 
         } else {
 
@@ -223,25 +184,17 @@ passwordToggles.forEach(function (toggle) {
 
             icon.classList.add("fa-eye");
 
-            this.setAttribute(
-                "aria-label",
-                "Show password"
-            );
+            this.setAttribute( "aria-label", "Show password");
         }
     });
 });
 
-
-// =====================================
-// INPUT ICON SHOW / HIDE
-// =====================================
-
 function toggleInputIcon(input) {
 
-    const icon =
-        input.parentElement.querySelector(".input-icon");
+    const icon = input.parentElement.querySelector(".input-icon");
 
     if (!icon) {
+		
         return;
     }
 
@@ -255,40 +208,20 @@ function toggleInputIcon(input) {
     }
 }
 
-
-// =====================================
-// EMAIL ICON
-// =====================================
-
 emailInput.addEventListener("input", function () {
 
     toggleInputIcon(emailInput);
 });
-
-
-// =====================================
-// OTP ICON
-// =====================================
 
 otpInput.addEventListener("input", function () {
 
     toggleInputIcon(otpInput);
 });
 
-
-// =====================================
-// NEW PASSWORD ICON
-// =====================================
-
 newPasswordInput.addEventListener("input", function () {
 
     toggleInputIcon(newPasswordInput);
 });
-
-
-// =====================================
-// CONFIRM PASSWORD ICON
-// =====================================
 
 confirmPasswordInput.addEventListener("input", function () {
 

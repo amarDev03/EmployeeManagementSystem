@@ -45,14 +45,11 @@ public class EmployeeServiceImpl implements EmployeeService{
 				.toUriString());
 		
 		emailService.sendEmail(
-				dto.getEmail(),
-				"Welcome to Employee Management System",
-				"Hello "+ dto.getFirstName() + 
-				",\n\nWelcome to Employee Management System.\n\nYour account has been created successfully.");
+				dto.getEmail(),"Welcome to Employee Management System", "Hello "+ 
+				dto.getFirstName() + ",\n\nWelcome to Employee Management System.\n\nYour account has been created successfully.");
 		
 	       return dto;
-		
-	//	return modelMapper.map(savedEmployee, EmployeeDto.class);
+	
 	}
 	
 	@Override
@@ -93,8 +90,6 @@ public class EmployeeServiceImpl implements EmployeeService{
 	    		.toUriString());
 	    
 	    		 return dto;
-
-	//    return modelMapper.map(updatedEmployee, EmployeeDto.class);
 	}
 	
 	@Override

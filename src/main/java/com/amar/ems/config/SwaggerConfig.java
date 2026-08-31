@@ -21,16 +21,15 @@ public class SwaggerConfig {
                 .title("Employee Management System API")
                 .version("1.0")
                 .description("Spring Boot Employee Management System with JWT Authentication")
-                .contact(new Contact().name("Amar Giri")
-                		.email("amargiri9520@gmail.com")))
+                .contact(new Contact()
+                .name("Amar Giri")
+                .email("amargiri9520@gmail.com")))
                 .addSecurityItem(new SecurityRequirement()
-                		.addList(securitySchemeName))
-                .schemaRequirement(
-                        securitySchemeName,
-                        new SecurityScheme()
-                                .name(securitySchemeName)
-                                .type(SecurityScheme.Type.HTTP)
-                                .scheme("bearer")
-                                .bearerFormat("JWT"));
+                .addList(securitySchemeName))
+                .schemaRequirement(securitySchemeName, new SecurityScheme()
+                .name(securitySchemeName)
+                .type(SecurityScheme.Type.HTTP)
+                .scheme("bearer")
+                .bearerFormat("JWT"));
     }
 }

@@ -8,10 +8,9 @@ body {
     margin: 0;
     min-height: 100vh;
     font-family: 'Inter', sans-serif;
-    background:
-        radial-gradient(circle at 10% 20%, rgba(37, 99, 235, 0.18), transparent 30%),
-        radial-gradient(circle at 90% 80%, rgba(124, 58, 237, 0.18), transparent 30%),
-        linear-gradient(135deg, #eef4ff, #f8faff);
+    background: radial-gradient(circle at 10% 20%, rgba(37, 99, 235, 0.18), transparent 30%),
+       			radial-gradient(circle at 90% 80%, rgba(124, 58, 237, 0.18), transparent 30%),
+        		linear-gradient(135deg, #eef4ff, #f8faff);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -56,9 +55,7 @@ body::after {
     border: 1px solid rgba(255, 255, 255, 0.8);
     border-radius: 28px;
     overflow: hidden;
-    box-shadow:
-        0 25px 60px rgba(15, 23, 42, 0.12),
-        0 8px 25px rgba(37, 99, 235, 0.08);
+    box-shadow: 0 25px 60px rgba(15, 23, 42, 0.12), 0 8px 25px rgba(37, 99, 235, 0.08);
 }
 
 .login-left {
@@ -219,8 +216,8 @@ body::after {
     border-radius: 13px;
     border: 1px solid #e5e7eb;
     background: #f9fafb;
-    padding-left: 46px;
-    padding-right: 45px;
+    padding-left: 50px !important;
+    padding-right: 45px !important;
     font-size: 14px;
     color: #111827;
     transition: all 0.25s ease;
@@ -262,10 +259,6 @@ body::after {
 .password-toggle:hover {
     color: #2563eb;
 }
-
-/* ==============================
-   FORGOT PASSWORD
-============================== */
 
 .forgot-password-container {
     text-align: right;
@@ -360,7 +353,7 @@ body::after {
 }
 
 /* ==============================
-   RESPONSIVE
+   			RESPONSIVE
 ============================== */
 
 @media (max-width: 900px) {

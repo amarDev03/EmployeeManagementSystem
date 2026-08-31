@@ -1,12 +1,14 @@
 const token = localStorage.getItem("token");
 
 if (!token) {
+	
     window.location.replace("login.html");
 }
 
 const employeeId = localStorage.getItem("employeeId");
 
 if (!employeeId) {
+	
     alert("Employee ID not found");
     window.location.replace("employee.html");
 }
@@ -14,7 +16,6 @@ if (!employeeId) {
 const updateEmployeeForm = document.getElementById("updateEmployeeForm");
 
 
-// Load employee data
 async function loadEmployee() {
 
     try {
@@ -38,31 +39,19 @@ async function loadEmployee() {
         }
 
         if (!response.ok) {
+			
             throw new Error("Unable to load employee");
         }
 
         const employee = await response.json();
 
-        document.getElementById("firstName").value =
-            employee.firstName || "";
-
-        document.getElementById("lastName").value =
-            employee.lastName || "";
-
-        document.getElementById("email").value =
-            employee.email || "";
-
-        document.getElementById("phone").value =
-            employee.phone || "";
-
-        document.getElementById("department").value =
-            employee.department || "";
-
-        document.getElementById("designation").value =
-            employee.designation || "";
-
-        document.getElementById("salary").value =
-            employee.salary || "";
+        document.getElementById("firstName").value = employee.firstName || "";
+        document.getElementById("lastName").value = employee.lastName || "";
+        document.getElementById("email").value = employee.email || "";
+        document.getElementById("phone").value = employee.phone || "";
+        document.getElementById("department").value = employee.department || "";
+        document.getElementById("designation").value = employee.designation || "";
+        document.getElementById("salary").value = employee.salary || "";
 
     } catch (error) {
 
@@ -73,8 +62,6 @@ async function loadEmployee() {
 
 }
 
-
-// Update employee
 updateEmployeeForm.addEventListener("submit", async function (event) {
 
     event.preventDefault();
@@ -82,32 +69,22 @@ updateEmployeeForm.addEventListener("submit", async function (event) {
     const employee = {
 
         id: employeeId,
-
         firstName: document.getElementById("firstName").value.trim(),
-
         lastName: document.getElementById("lastName").value.trim(),
-
         email: document.getElementById("email").value.trim(),
-
         phone: document.getElementById("phone").value.trim(),
-
         department: document.getElementById("department").value.trim(),
-
         designation: document.getElementById("designation").value.trim(),
-
         salary: document.getElementById("salary").value
-
     };
-
 
     const photoInput = document.getElementById("photo");
 
     const formData = new FormData();
 
 
-    formData.append(
-        "employee",
-        new Blob([JSON.stringify(employee)], {
+    formData.append( "employee", new Blob([JSON.stringify(employee)], {
+		
             type: "application/json"
         })
     );
@@ -122,9 +99,7 @@ updateEmployeeForm.addEventListener("submit", async function (event) {
 
     try {
 
-        const response = await fetch(
-            "/api/employees/" + employeeId,
-            {
+        const response = await fetch("/api/employees/" + employeeId,{
 
                 method: "PUT",
 
@@ -176,7 +151,6 @@ updateEmployeeForm.addEventListener("submit", async function (event) {
 });
 
 
-// Logout
 function logout() {
 
     if (confirm("Are you sure you want to logout?")) {
@@ -191,6 +165,4 @@ function logout() {
 
 }
 
-
-// Load employee when page opens
 loadEmployee();

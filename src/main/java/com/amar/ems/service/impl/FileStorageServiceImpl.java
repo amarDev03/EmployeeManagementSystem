@@ -11,7 +11,6 @@ import org.springframework.core.io.Resource;
 import org.springframework.core.io.UrlResource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-
 import com.amar.ems.service.FileStorageService;
 
 @Service
@@ -28,6 +27,7 @@ public class FileStorageServiceImpl implements FileStorageService {
             Path uploadPath = Paths.get(uploadDir);
 
             if (!Files.exists(uploadPath)) {
+            	
                 Files.createDirectories(uploadPath);
             }
 
@@ -40,6 +40,7 @@ public class FileStorageServiceImpl implements FileStorageService {
             return fileName;
 
         } catch (IOException e) {
+        	
             throw new RuntimeException("File upload failed");
         }
     }
@@ -54,18 +55,17 @@ public class FileStorageServiceImpl implements FileStorageService {
             Resource resource = new UrlResource(filePath.toUri());
 
             if (resource.exists()) {
+            	
                 return resource;
+                
             } else {
+            	
                 throw new RuntimeException("File not found");
             }
 
         } catch (MalformedURLException e) {
+        	
             throw new RuntimeException("File not found");
         }
     }
 }
-
-
-
-
-

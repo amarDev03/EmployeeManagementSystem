@@ -2,7 +2,6 @@ package com.amar.ems.controller;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import com.amar.ems.service.PasswordResetService;
 
 @RestController
@@ -11,15 +10,13 @@ public class ForgotPasswordController {
 
     private final PasswordResetService passwordResetService;
 
-    public ForgotPasswordController(
-            PasswordResetService passwordResetService) {
+    public ForgotPasswordController(PasswordResetService passwordResetService) {
 
         this.passwordResetService = passwordResetService;
     }
 
     @PostMapping("/send-otp")
-    public ResponseEntity<String> sendOtp(
-            @RequestParam String email) {
+    public ResponseEntity<String> sendOtp(@RequestParam String email) {
 
         passwordResetService.sendOtp(email);
 
@@ -27,32 +24,25 @@ public class ForgotPasswordController {
     }
 
     @PostMapping("/verify-otp")
-    public ResponseEntity<String> verifyOtp(
-            @RequestParam String email,
-            @RequestParam String otp) {
+    public ResponseEntity<String> verifyOtp(@RequestParam String email,@RequestParam String otp) {
 
-        boolean isValid =
-                passwordResetService.verifyOtp(email, otp);
+        boolean isValid = passwordResetService.verifyOtp(email, otp);
 
         if (isValid) {
-            return ResponseEntity.ok(
-                    "OTP Verified Successfully");
+        	
+            return ResponseEntity.ok("OTP Verified Successfully");
         }
 
         return ResponseEntity.badRequest()
+        		
                 .body("Invalid OTP");
     }
 
     @PostMapping("/reset-password")
-    public ResponseEntity<String> resetPassword(
-            @RequestParam String email,
-            @RequestParam String newPassword) {
+    public ResponseEntity<String> resetPassword(@RequestParam String email, @RequestParam String newPassword) {
 
-        passwordResetService.resetPassword(
-                email,
-                newPassword);
+        passwordResetService.resetPassword(email,newPassword);
 
-        return ResponseEntity.ok(
-                "Password Reset Successfully");
+        return ResponseEntity.ok("Password Reset Successfully");
     }
 }
