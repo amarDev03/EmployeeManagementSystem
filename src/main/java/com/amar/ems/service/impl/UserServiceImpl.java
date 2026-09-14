@@ -1,7 +1,6 @@
 package com.amar.ems.service.impl;
 
 import org.springframework.stereotype.Service;
-
 import com.amar.ems.entity.User;
 import com.amar.ems.repository.UserRepository;
 import com.amar.ems.service.UserService;

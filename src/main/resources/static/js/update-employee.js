@@ -25,6 +25,7 @@ async function loadEmployee() {
             method: "GET",
 
             headers: {
+				
                 "Authorization": "Bearer " + token
             }
 
@@ -34,6 +35,7 @@ async function loadEmployee() {
 
             localStorage.removeItem("token");
             window.location.replace("login.html");
+			
             return;
 
         }
@@ -132,7 +134,9 @@ updateEmployeeForm.addEventListener("submit", async function (event) {
 
             window.location.href = "employee.html";
 
-        } else {
+        } 
+		
+		else {
 
             const error = await response.text();
 
@@ -140,7 +144,9 @@ updateEmployeeForm.addEventListener("submit", async function (event) {
 
         }
 
-    } catch (error) {
+    }
+	
+	 catch (error) {
 
         console.error(error);
 

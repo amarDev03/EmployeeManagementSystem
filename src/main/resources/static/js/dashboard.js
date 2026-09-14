@@ -1,6 +1,7 @@
 const token = localStorage.getItem("token");
 
 if (!token) {
+	
     window.location.href = "login.html";
 }
 
@@ -13,6 +14,7 @@ async function loadDashboard() {
             method: "GET",
 
             headers: {
+				
                 "Authorization": "Bearer " + token
             }
 
@@ -28,6 +30,7 @@ async function loadDashboard() {
         }
 
         if (!response.ok) {
+			
             throw new Error("Failed");
         }
 
@@ -35,7 +38,9 @@ async function loadDashboard() {
 
         document.getElementById("totalEmployee").innerText = data.totalElements;
 
-    } catch (error) {
+    } 
+	
+	catch (error) {
 
         console.error(error);
 
@@ -56,5 +61,4 @@ function logout() {
         window.location.replace("login.html");
 
     }
-
 }

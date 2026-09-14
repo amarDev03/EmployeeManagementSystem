@@ -9,7 +9,9 @@
 
             this.innerHTML = '<i class="fa-solid fa-eye-slash"></i>';
 
-        } else {
+        } 
+		
+		else {
 
             passwordInput.type = "password";
 
@@ -29,7 +31,9 @@
 
             this.innerHTML = '<i class="fa-solid fa-eye-slash"></i>';
 
-        } else {
+        } 
+		
+		else {
 
             confirmPasswordInput.type = "password";
 
@@ -48,30 +52,15 @@
 
     }
 
-    document
-        .getElementById("registerForm")
-        .addEventListener("submit", async function (event) {
+    document.getElementById("registerForm").addEventListener("submit", async function (event) {
 
             event.preventDefault();
 
-            const name =  document.getElementById("name")
-                    .value
-                    .trim();
-
-            const username = document.getElementById("username")
-                    .value
-                    .trim();
-
-            const email = document.getElementById("email")
-                    .value
-                    .trim();
-
-            const password = document.getElementById("password")
-                    .value;
-
-            const confirmPassword = document.getElementById("confirmPassword")
-                    .value;
-
+            const name =  document.getElementById("name").value.trim();
+            const username = document.getElementById("username").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
             const registerButton = document.getElementById("registerButton");
 
             if (name === "") {
@@ -127,11 +116,12 @@
 
             try {
 
-                const response = await fetch( "/api/auth/register",
-                    {
+                const response = await fetch( "/api/auth/register",{
+					
                         method: "POST",
 
                         headers: {"Content-Type": "application/json"
+							
                         },
 
                         body: JSON.stringify({
@@ -145,17 +135,13 @@
                     }
                 );
 
-                const result = await response
-                        .json()
-                        .catch(() => null);
+                const result = await response.json().catch(() => null);
 
                 if (response.ok) {
 
                     showMessage( "Account created successfully! Redirecting to login...", "success");
 
-                    document
-                        .getElementById("registerForm")
-                        .reset();
+                    document.getElementById("registerForm").reset();
 
                     setTimeout(function () {
 
@@ -174,7 +160,9 @@
 
                         errorMessage = result.message;
 
-                    } else if (result.error) {
+                    } 
+					
+					else if (result.error) {
 
                         errorMessage = result.error;
 
@@ -189,7 +177,9 @@
 
                 registerButton.innerHTML = '<i class="fa-solid fa-user-plus"></i> Create Account';
 
-            } catch (error) {
+            } 
+			
+			catch (error) {
 
                 console.error("Registration Error:", error);
 
@@ -205,7 +195,7 @@
         });
 		
 		// =====================================
-		// INPUT ICON SHOW / HIDE
+		// 			INPUT ICON SHOW / HIDE
 		// =====================================
 
 		const inputs = document.querySelectorAll(".form-control");
@@ -217,8 +207,13 @@
 		    input.addEventListener("input", function () {
 
 		        if (input.value.trim() !== "") {
+					
 		            icon.style.opacity = "0";
-		        } else {
+					
+		        } 
+				
+				else {
+					
 		            icon.style.opacity = "1";
 		        }
 

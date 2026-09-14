@@ -1,6 +1,7 @@
 const token = localStorage.getItem("token");
 
 if (!token) {
+	
     window.location.replace("login.html");
 }
 
@@ -11,6 +12,7 @@ employeeForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     const employee = {
+		
         firstName: document.getElementById("firstName").value.trim(),
         lastName: document.getElementById("lastName").value.trim(),
         email: document.getElementById("email").value.trim(),
@@ -23,15 +25,16 @@ employeeForm.addEventListener("submit", async function (event) {
     const photo = document.getElementById("photo").files[0];
 
     if (!photo) {
+		
         alert("Please select employee photo");
+		
         return;
     }
 
     const formData = new FormData();
 
-    formData.append(
-        "employee",
-        new Blob([JSON.stringify(employee)], {
+    formData.append("employee", new Blob([JSON.stringify(employee)], {
+		
             type: "application/json"
         })
     );
@@ -45,6 +48,7 @@ employeeForm.addEventListener("submit", async function (event) {
             method: "POST",
 
             headers: {
+				
                 "Authorization": "Bearer " + token
             },
 
@@ -67,7 +71,9 @@ employeeForm.addEventListener("submit", async function (event) {
 
             window.location.href = "employee.html";
 
-        } else {
+        } 
+		
+		else {
 
             const error = await response.text();
 
@@ -75,7 +81,9 @@ employeeForm.addEventListener("submit", async function (event) {
 
         }
 
-    } catch (error) {
+    } 
+	
+	catch (error) {
 
         console.error(error);
 

@@ -43,13 +43,17 @@ loginForm.addEventListener("submit", async function (event) {
 
             window.location.href = "dashboard.html";
 
-        } else {
+        } 
+		
+		else {
 
             const error = await response.text();
             alert("Login Failed\n" + error);
         }
 
-    } catch (error) {
+    } 
+	
+	catch (error) {
 
         console.error(error);
         alert("Server Error");
@@ -58,8 +62,8 @@ loginForm.addEventListener("submit", async function (event) {
 });
 
 const togglePassword = document.getElementById("togglePassword");
-        const password =  document.getElementById("password");
-        togglePassword.addEventListener("click", function () {
+const password =  document.getElementById("password");
+togglePassword.addEventListener("click", function () {
 			
             const type = password.getAttribute("type") === "password" ? "text" : "password";
             password.setAttribute("type", type);
@@ -70,7 +74,9 @@ const togglePassword = document.getElementById("togglePassword");
                 icon.classList.add("fa-eye-slash");
                 this.setAttribute( "aria-label", "Hide password");
 
-            } else {
+            } 
+			
+			else {
                 icon.classList.remove("fa-eye-slash");
                 icon.classList.add("fa-eye");
                 this.setAttribute("aria-label", "Show password");
@@ -92,26 +98,34 @@ const togglePassword = document.getElementById("togglePassword");
 		function toggleInputIcon(input, icon) {
 
 		    if (input.value.trim() !== "") {
+				
 		        icon.style.opacity = "0";
-		    } else {
+				
+		    } 
+			
+			else {
+				
 		        icon.style.opacity = "1";
 		    }
 		}
 
-
 		usernameInput.addEventListener("input", function () {
+			
 		    toggleInputIcon(usernameInput, usernameIcon);
 		});
 
 
 		passwordInput.addEventListener("input", function () {
+			
 		    toggleInputIcon(passwordInput, passwordIcon);
 		});
 		
 		const forgotPasswordLink = document.getElementById("forgotPasswordLink");
 
 		if (forgotPasswordLink) {
+			
 		    forgotPasswordLink.addEventListener("click", function () {
+				
 		        window.location.href = "forgot-password.html";
 		    });
 		}

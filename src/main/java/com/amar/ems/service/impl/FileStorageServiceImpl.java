@@ -58,12 +58,16 @@ public class FileStorageServiceImpl implements FileStorageService {
             	
                 return resource;
                 
-            } else {
+            } 
+            
+            else {
             	
                 throw new RuntimeException("File not found");
             }
 
-        } catch (MalformedURLException e) {
+        } 
+        
+        catch (MalformedURLException e) {
         	
             throw new RuntimeException("File not found");
         }

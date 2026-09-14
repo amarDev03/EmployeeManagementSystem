@@ -25,8 +25,8 @@ sendOtpForm.addEventListener("submit", async function (event) {
 
     try {
 
-        const response = await fetch("/api/password/send-otp?email=" + encodeURIComponent(email),
-            {
+        const response = await fetch("/api/password/send-otp?email=" + encodeURIComponent(email),{
+			
                 method: "POST"
             }
         );
@@ -43,12 +43,16 @@ sendOtpForm.addEventListener("submit", async function (event) {
 
             emailInput.disabled = true;
 
-        } else {
+        } 
+		
+		else {
 
             alert("Failed to send OTP\n" + result);
         }
 
-    } catch (error) {
+    } 
+	
+	catch (error) {
 
         console.error(error);
 
@@ -72,8 +76,8 @@ verifyOtpForm.addEventListener("submit", async function (event) {
 
     try {
 
-        const response = await fetch("/api/password/verify-otp?email=" + encodeURIComponent(userEmail) + "&otp=" +encodeURIComponent(otp),
-            {
+        const response = await fetch("/api/password/verify-otp?email=" + encodeURIComponent(userEmail) + "&otp=" +encodeURIComponent(otp),{
+			
                 method: "POST"
             }
         );
@@ -90,12 +94,16 @@ verifyOtpForm.addEventListener("submit", async function (event) {
 
             otpInput.disabled = true;
 
-        } else {
+        } 
+		
+		else {
 
             alert("Invalid OTP\n" + result);
         }
 
-    } catch (error) {
+    } 
+	
+	catch (error) {
 
         console.error(error);
 
@@ -141,12 +149,16 @@ resetPasswordForm.addEventListener("submit", async function (event) {
 
             window.location.href = "login.html";
 
-        } else {
+        } 
+		
+		else {
 
             alert("Password reset failed\n" + result);
         }
 
-    } catch (error) {
+    } 
+	
+	catch (error) {
 
         console.error(error);
 
@@ -202,7 +214,9 @@ function toggleInputIcon(input) {
 
         icon.style.opacity = "0";
 
-    } else {
+    } 
+	
+	else {
 
         icon.style.opacity = "1";
     }

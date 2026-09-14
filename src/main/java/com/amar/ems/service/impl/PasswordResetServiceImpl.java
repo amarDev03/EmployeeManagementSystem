@@ -1,10 +1,8 @@
 package com.amar.ems.service.impl;
 
 import java.time.LocalDateTime;
-
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-
 import com.amar.ems.entity.PasswordResetOtp;
 import com.amar.ems.entity.User;
 import com.amar.ems.repository.OtpRepository;
@@ -21,6 +19,7 @@ public class PasswordResetServiceImpl implements PasswordResetService {
     private final PasswordEncoder passwordEncoder;
 
     public PasswordResetServiceImpl(
+    		
             OtpRepository otpRepository,
             UserRepository userRepository,
             EmailService emailService,

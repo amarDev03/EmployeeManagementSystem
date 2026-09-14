@@ -1,6 +1,7 @@
 const token = localStorage.getItem("token");
 
 if (!token) {
+	
     window.location.replace("login.html");
 }
 
@@ -12,11 +13,12 @@ async function loadEmployees(page = 0) {
 
     try {
 
-        const response = await fetch(
-            `/api/employees/pagination?pageNo=${page}&pageSize=${pageSize}`,
-            {
+        const response = await fetch(`/api/employees/pagination?pageNo=${page}&pageSize=${pageSize}`,{
+			
                 method: "GET",
+				
                 headers: {
+					
                     "Authorization": "Bearer " + token
                 }
             }
@@ -26,11 +28,13 @@ async function loadEmployees(page = 0) {
 
             localStorage.removeItem("token");
             window.location.replace("login.html");
+			
             return;
 
         }
 
         if (!response.ok) {
+			
             throw new Error("Unable to load employees");
         }
 
@@ -108,14 +112,11 @@ function displayEmployees(employees) {
 
 function updatePagination() {
 
-    document.getElementById("pageInfo").innerText =
-        `Page ${currentPage + 1} of ${totalPages}`;
+    document.getElementById("pageInfo").innerText = `Page ${currentPage + 1} of ${totalPages}`;
 
-    document.getElementById("previousBtn").disabled =
-        currentPage === 0;
+    document.getElementById("previousBtn").disabled = currentPage === 0;
 
-    document.getElementById("nextBtn").disabled =
-        currentPage >= totalPages - 1;
+    document.getElementById("nextBtn").disabled = currentPage >= totalPages - 1;
 
 }
 
@@ -146,18 +147,20 @@ async function searchEmployee() {
     if (firstName === "") {
 
         loadEmployees(currentPage);
+		
         return;
 
     }
 
     try {
 
-        const response = await fetch(
-            "/api/employees/search?firstName=" + encodeURIComponent(firstName),
-            {
+        const response = await fetch("/api/employees/search?firstName=" + encodeURIComponent(firstName),{
+			
                 method: "GET",
-                headers: {
-                    "Authorization": "Bearer " + token
+                
+				headers: {
+                    
+					"Authorization": "Bearer " + token
                 }
             }
         );
@@ -206,6 +209,7 @@ async function deleteEmployee(id) {
             method: "DELETE",
 
             headers: {
+				
                 "Authorization": "Bearer " + token
             }
 
